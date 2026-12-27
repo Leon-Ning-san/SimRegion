@@ -76,6 +76,37 @@ Inspired by [ApkToolSkills](https://github.com/android-security-engineer/ApkTool
 
 > **Note**: Overrides are intentionally non-persistent and may reset after a reboot, SIM refresh, or OS update. `networkCountryIso` continues to reflect your physical radio network—this is expected.
 
+### Beginner-Friendly Shizuku Setup Guide (No PC · Android 11+)
+
+> **Prerequisites**: ① **Android 11 or higher**; ② Connected to **Wi-Fi** (Wireless Debugging requires Wi-Fi, not cellular data).
+
+1. **Enable Notifications for Shizuku (Critical)**
+   - Go to **Settings → Apps → Shizuku → Notifications** and turn on **Allow notifications** (required so the pairing code input box appears in the notification shade).
+2. **Enable Developer Options**
+   - Go to **Settings → About phone** and **tap Build number / OS version 7 times** until you see *"You are now a developer"*.
+3. **Pair & Start Shizuku via Wireless Debugging (One-Time Pairing)**
+   - Open **Shizuku** → **Start via Wireless debugging** → tap **Pairing** → open **Developer options**.
+   - Toggle **Wireless debugging** ON, then **tap its label** to open the details page.
+   - Tap **Pair device with pairing code** — keep the **6-digit code popup open**!
+   - **Pull down the notification shade**, tap **Enter pairing code** on the Shizuku notification, type the 6 digits, and submit.
+   - Return to **Shizuku** and tap **Start**; wait 2–3 seconds until it says **Shizuku is running**.
+4. **Authorize SimRegion & Switch Region**
+   - Open **SimRegion**, grant **Phone State** and **Shizuku** permissions, verify `5/5 PASS` in **Diagnostics**, then apply or restore your SIM country code in **Region**.
+
+<details>
+<summary><b>Troubleshooting Quick Reference (Click to expand)</b></summary>
+
+| Issue | Quick Fix |
+|---|---|
+| Wireless debugging won't turn on | Connect to a **Wi-Fi** network first (mobile data is not supported) |
+| No pairing input box in notification shade | Re-check Step 1 (**Allow notifications** for Shizuku) or open Shizuku in split-screen / floating window |
+| Stuck on "Starting" | Toggle **Wireless debugging** OFF and back ON in Developer options, then tap **Start** again |
+| Permission errors on ColorOS / OxygenOS / Realme UI | Enable **Disable permission monitoring** near the bottom of Developer options |
+| Stops working after reboot | Normal — no re-pairing needed; just re-enable Wireless debugging, tap **Start** in Shizuku (3s), and re-apply in SimRegion |
+| Android 10 or no Wi-Fi | Enable **USB debugging**, connect to a PC, and run Shizuku's official `adb` start command shown in the app |
+
+</details>
+
 ---
 
 ## Build, Test & Static Security Audit
