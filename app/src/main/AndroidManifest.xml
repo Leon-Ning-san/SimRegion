@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Strictly minimal permission set: read active SIM state only; zero network or storage permissions. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+    <!-- Package visibility strictly limited to checking Shizuku installation status on Android 11+. -->
+    <queries>
+        <package android:name="moe.shizuku.privileged.api" />
+    </queries>
+
+    <!-- Short-lived instrumentation used for Android 17+ delegated shell permission CarrierConfig override. -->
+    <instrumentation
+        android:name="dev.simregion.app.core.compat.CarrierConfigInstrumentation"
+        android:functionalTest="true"
+        android:handleProfiling="false"
+        android:targetPackage="${applicationId}" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SimRegion"
+        android:usesCleartextTraffic="false"
+        tools:targetApi="36">
+
+        <!-- UI runs in an isolated :ui process so instrumentation with no-restart never disrupts the UI. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:process=":ui"
+            android:theme="@style/Theme.SimRegion">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Anchors the default app process during short-lived instrumentation; strictly non-exported. -->
+        <service
+            android:name="dev.simregion.app.core.compat.InstrumentationHostService"
+            android:exported="false" />
+
+        <!-- Shizuku binder provider restricted to INTERACT_ACROSS_USERS_FULL. -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"
+            android:process=":ui" />
+    </application>
+
+</manifest>

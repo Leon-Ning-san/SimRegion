@@ -1,0 +1,6 @@
+{
+  "commands": [
+    "device-status",
+    "sim-state"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "apk": "app/build/outputs/apk/debug/app-debug.apk",
+  "commands": [
+    "manifest-flags",
+    "api-surface",
+    "signing",
+    "audit-apk"
+  ]
+}
