@@ -1,6 +1,6 @@
 <div align="center">
 
-# SimRegion
+# SimRegion 欢迎给项目star
 
 **免 Root 修改 Android SIM 国家码 · 面向 Android 17+ 与严苛 ROM 的硬件规格级工具**
 
